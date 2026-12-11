@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ríos Ruffolo &amp; Asociados · Escribanía en Mendoza</title>
 <meta name="claude:search" content="Réplica de una landing page de una escribanía (notaría) en Mendoza, Argentina. Tiene un héroe a pantalla completa, una sección de scroll con imágenes fijas, pestañas de servicios por tipo de cliente, una línea de tiempo del proceso, un formulario interactivo que arma un mensaje de WhatsApp con la documentación necesaria, preguntas frecuentes en acordeón y un asistente de chat flotante. Estilo editorial en tono borgoña sobre crema, con modo claro y oscuro.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.10.0/dist/css/sans.css" rel="stylesheet">
 <style>
   :root{
     --bg:#f3efe8;
@@ -22,8 +21,8 @@
     --border:rgba(33,31,27,.14);
     --radius:16px;
     --maxw:1180px;
-    --font-display:'Figtree', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    --font-body:'Figtree', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-display:'Geist', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-body:'Geist', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark){
@@ -105,17 +104,17 @@
     display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:14px 0;
   }
-  .brand{font-family:var(--font-display);font-weight:700;font-size:17px;text-decoration:none;line-height:1.2;margin-right:16px;}
+  .brand{font-family:var(--font-display);font-weight:700;font-size:17px;text-decoration:none;line-height:1.2;margin-right:28px;}
   .nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;}
   .nav-links a{font-size:14.5px;text-decoration:none;color:var(--muted);transition:color .15s;}
   .nav-links a:hover{color:var(--text);}
-  .nav-right{display:flex;align-items:center;gap:10px;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
   .theme-toggle, .menu-toggle{
     width:38px;height:38px;border-radius:999px;border:1px solid var(--border);
     background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;
     cursor:pointer;flex:none;padding:0;
   }
-  .menu-toggle{display:none;margin-left:10px;}
+  .menu-toggle{display:none;margin-left:18px;}
   @media (max-width:860px){
     .nav-links, .nav-cta{display:none;}
     .menu-toggle{display:flex;}
@@ -167,8 +166,10 @@
   .hero{
     position:relative;overflow:hidden;color:#f7eeea;
     background:
-      radial-gradient(120% 90% at 85% 10%, rgba(255,210,190,.10), transparent 55%),
-      linear-gradient(115deg,#2c1a15 0%,#1c100d 38%,#140c0a 100%);
+      radial-gradient(120% 90% at 85% 10%, rgba(255,210,190,.14), transparent 55%),
+      linear-gradient(115deg, rgba(44,26,21,.90) 0%, rgba(28,16,13,.93) 38%, rgba(20,12,10,.96) 100%),
+      url('images/hero.jpg');
+    background-size:cover;background-position:center;
   }
   .hero::before{
     content:"";position:absolute;inset:0;
@@ -218,9 +219,24 @@
     display:flex;align-items:flex-end;padding:22px;color:#f7eeea;
   }
   .story-visual .cap{font-size:13px;color:rgba(247,238,234,.85);}
-  .v-leer{background:linear-gradient(150deg,#4b2a22,#231310);}
-  .v-protocolo{background:linear-gradient(150deg,#3a2a1a,#1c140c);}
-  .v-mesa{background:linear-gradient(150deg,#33201d,#180f0d);}
+  .story-visual{background-size:cover;background-position:center;}
+  .v-leer{
+    background-image:
+      linear-gradient(0deg, rgba(20,12,10,.75), rgba(20,12,10,.1) 45%, rgba(20,12,10,.35)),
+      linear-gradient(160deg, rgba(150,78,46,.5), rgba(40,20,12,.55)),
+      url('images/cap-firma.jpg');
+    background-blend-mode:normal, color, normal;
+  }
+  .v-protocolo{
+    background-image:
+      linear-gradient(0deg, rgba(20,12,10,.7), rgba(20,12,10,.05) 45%, rgba(20,12,10,.3)),
+      url('images/cap-protocolo.jpg');
+  }
+  .v-mesa{
+    background-image:
+      linear-gradient(0deg, rgba(20,12,10,.72), rgba(20,12,10,.08) 45%, rgba(20,12,10,.32)),
+      url('images/cap-reunion.jpg');
+  }
   @media (max-width:860px){
     .story-card{grid-template-columns:1fr;gap:20px;min-height:0;padding:34px 0;}
     .story-text{max-width:none;padding-top:0;}
@@ -246,6 +262,13 @@
     }
   }
 
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
   /* ---------- Generic section ---------- */
   section{padding:90px 0;}
   .section-head{max-width:640px;margin-bottom:46px;}
@@ -256,7 +279,10 @@
   .serv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start;}
   .serv-visual{
     position:sticky;top:96px;border-radius:18px;height:340px;overflow:hidden;position:relative;
-    background:linear-gradient(150deg,#4a3420,#241a10);
+    background-image:
+      linear-gradient(0deg, rgba(20,12,10,.68), rgba(20,12,10,.05) 45%, rgba(20,12,10,.3)),
+      url('images/llaves.jpg');
+    background-size:cover;background-position:center;
     display:flex;align-items:flex-end;padding:20px;color:#f6ece2;
   }
   .tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:30px;flex-wrap:wrap;}
@@ -291,7 +317,10 @@
   .criterio p.lead{color:var(--muted);font-size:17px;max-width:46ch;}
   .criterio-visual{
     border-radius:18px;height:300px;position:relative;overflow:hidden;
-    background:linear-gradient(160deg,#6a7257,#2c3122);
+    background-image:
+      linear-gradient(0deg, rgba(10,10,8,.72), rgba(10,10,8,.05) 45%, rgba(10,10,8,.32)),
+      url('images/mendoza.jpg');
+    background-size:cover;background-position:center;
     display:flex;align-items:flex-end;padding:20px;color:#f3f3ee;
   }
   @media (max-width:860px){ .criterio-grid{grid-template-columns:1fr;} }
@@ -317,7 +346,13 @@
 
   /* ---------- Tu consulta ---------- */
   .consulta-head{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start;margin-bottom:40px;}
-  .consulta-visual{border-radius:18px;height:260px;background:linear-gradient(150deg,#caa96f,#8a6a3a);position:relative;overflow:hidden;}
+  .consulta-visual{
+    border-radius:18px;height:260px;position:relative;overflow:hidden;
+    background-image:
+      linear-gradient(0deg, rgba(20,12,10,.55), rgba(20,12,10,.02) 50%, rgba(20,12,10,.15)),
+      url('images/carpeta.jpg');
+    background-size:cover;background-position:center;
+  }
   @media (max-width:860px){ .consulta-head{grid-template-columns:1fr;} .consulta-visual{height:200px;} }
 
   .panel{
@@ -612,12 +647,12 @@
 
   <section id="servicios">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Servicios</p>
         <h2>Lo que hacemos, para cada caso</h2>
         <p>Escrituras, sucesiones y poderes. Elegí desde dónde llegás y mirá qué cubre la escribanía.</p>
       </div>
-      <div class="serv-grid">
+      <div class="serv-grid reveal">
         <div class="serv-visual">
           <span class="cap" style="font-size:13px;opacity:.85;">Llaves de una casa sobre una carpeta atada con cinta</span>
         </div>
@@ -637,7 +672,7 @@
     <div class="wrap">
       <p class="eyebrow">Criterio</p>
       <h2><span class="thin">Firmar lleva un minuto.</span><span class="bold">Prepararlo, lo que haga falta.</span></h2>
-      <div class="criterio-grid">
+      <div class="criterio-grid reveal">
         <p class="lead">Una escritura bien hecha se nota años después, cuando hay que vender, heredar o hipotecar. Por eso cada parte sabe qué firma y por qué, en palabras claras.</p>
         <div class="criterio-visual">
           <div>
@@ -651,19 +686,19 @@
 
   <section id="como-trabajamos">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Cómo trabajamos</p>
         <h2>De la primera consulta a la escritura inscripta</h2>
         <p>Cada trámite tiene su ritmo, pero el recorrido es este.</p>
       </div>
-      <ul class="timeline">
+      <ul class="timeline reveal">
         <li><span class="t-dot"></span><h3>La consulta</h3><p>Nos contás qué necesitás por WhatsApp o por teléfono y vemos qué acto corresponde.</p></li>
         <li><span class="t-dot"></span><h3>La documentación</h3><p>Te pasamos la lista de lo que hace falta y pedimos los certificados de los registros.</p></li>
         <li><span class="t-dot"></span><h3>El borrador</h3><p>Cada parte recibe el texto antes de la firma para leerlo con tiempo y preguntar.</p></li>
         <li><span class="t-dot"></span><h3>La firma</h3><p>Se firma en la escribanía, con DNI, todas las partes juntas o con su apoderado.</p></li>
         <li><span class="t-dot"></span><h3>La inscripción</h3><p>Inscribimos la escritura en el registro que corresponde y te avisamos cuando está.</p></li>
       </ul>
-      <div class="notes-grid">
+      <div class="notes-grid reveal">
         <div>
           <h3>Honorarios</h3>
           <p>Dependen del acto y del arancel notarial de Mendoza. Consultalos antes de empezar, con los datos de tu operación.</p>
@@ -678,18 +713,18 @@
 
   <section id="consulta">
     <div class="wrap">
-      <div class="consulta-head">
-        <div class="section-head" style="margin-bottom:0;">
+      <div class="consulta-head reveal">
+        <div class="section-head reveal" style="margin-bottom:0;">
           <p class="eyebrow">Tu consulta</p>
           <h2>Prepará la consulta antes de escribirnos</h2>
           <p>Elegí el trámite, marcá lo que ya tenés y mandanos el resumen. Sin datos personales: eso lo vemos después.</p>
         </div>
         <div class="consulta-visual">
-          <span class="cap" style="position:absolute;bottom:14px;left:16px;color:#2a1e0f;font-size:12.5px;opacity:.8;">Carpeta y anotador para preparar la documentación</span>
+          <span class="cap" style="position:absolute;bottom:14px;left:16px;color:#f7eeea;font-size:12.5px;opacity:.85;">Carpeta y anotador para preparar la documentación</span>
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel reveal">
         <div class="block">
           <h3>Qué trámite</h3>
           <div class="choice-grid" id="tramite-grid" role="radiogroup" aria-label="Qué trámite"></div>
@@ -730,8 +765,8 @@
 
   <section id="preguntas">
     <div class="wrap">
-      <div class="faq-grid">
-        <div class="section-head" style="margin-bottom:0;">
+      <div class="faq-grid reveal">
+        <div class="section-head reveal" style="margin-bottom:0;">
           <p class="eyebrow">Preguntas</p>
           <h2>Lo que más nos preguntan</h2>
         </div>
@@ -749,7 +784,7 @@
         <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
         <a class="btn btn-ghost" id="tel-link-3" href="#">Llamar</a>
       </div>
-      <div class="contact-grid">
+      <div class="contact-grid reveal">
         <div>
           <h3>WhatsApp</h3>
           <div class="big"><a class="wa-link" href="#" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">+54 9 260 453-9393</a></div>
@@ -1109,6 +1144,22 @@
       addMsg("Gracias, tomamos nota. Para una respuesta puntual sobre tu caso, seguimos por WhatsApp.", "bot");
     }, 300);
   });
+
+  /* ---- Scroll reveal ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && revealEls.length){
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
 })();
 </script>
 </body>
