@@ -163,15 +163,16 @@
   #mobile-panel .mp-cta .btn{display:flex;width:100%;justify-content:center;}
 
   /* ---------- Hero ---------- */
-  .hero{
-    position:relative;overflow:hidden;color:#f7eeea;
+  .hero{position:relative;color:#f7eeea;height:185vh;}
+  .hero-bg{
+    position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;
     background:
       radial-gradient(120% 90% at 85% 10%, rgba(255,210,190,.14), transparent 55%),
       linear-gradient(115deg, rgba(44,26,21,.90) 0%, rgba(28,16,13,.93) 38%, rgba(20,12,10,.96) 100%),
       url('images/hero.jpg');
     background-size:cover;background-position:center;
   }
-  .hero::before{
+  .hero-bg::before{
     content:"";position:absolute;inset:0;
     background-image:
       repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 2px, transparent 2px, transparent 14px),
@@ -179,11 +180,16 @@
     mix-blend-mode:soft-light;
     opacity:.9;
   }
-  .hero::after{
+  .hero-bg::after{
     content:"";position:absolute;inset:0;
     background:radial-gradient(60% 50% at 50% 100%, rgba(0,0,0,.55), transparent 70%);
   }
-  .hero-inner{position:relative;z-index:1;padding:90px 0 150px;text-align:center;}
+  .hero-inner{
+    position:sticky;top:0;z-index:1;height:100vh;min-height:560px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:90px 0 70px;text-align:center;
+    will-change:opacity, transform;
+  }
   .hero .kicker{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e8b9a9;}
   .hero h1{
     font-size:clamp(38px, 6.4vw, 80px);font-weight:600;line-height:1.04;margin:18px auto 22px;max-width:16ch;
@@ -200,6 +206,7 @@
     text-decoration:none;
   }
   .scroll-cue svg{width:13px;height:13px;}
+  @media (max-width:640px){ .hero{height:170vh;} }
 
   /* ---------- Story (scrollytelling) ---------- */
   .story{position:relative;background:var(--bg);}
@@ -594,8 +601,9 @@
 
 <main id="inicio">
 
-  <section class="hero">
-    <div class="wrap hero-inner">
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap hero-inner" id="hero-inner">
       <p class="kicker">Escribanía en Mendoza</p>
       <h1>Cada firma,<br>con todo en orden.</h1>
       <p>Escrituras, sucesiones y poderes para particulares y empresas. Consultá antes de firmar, por WhatsApp o por teléfono.</p>
@@ -603,11 +611,11 @@
         <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
         <a class="btn btn-ghost" id="tel-link-1" href="#">Llamar</a>
       </div>
+      <a class="scroll-cue" href="#servicios">
+        Bajá y mirá cómo se arma
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </a>
     </div>
-    <a class="scroll-cue" href="#servicios">
-      Bajá y mirá cómo se arma
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
-    </a>
   </section>
 
   <section class="story">
@@ -1170,6 +1178,31 @@
     revealEls.forEach(function(el){ revealIO.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- Hero: background stays pinned while the text/CTA fade out ---- */
+  var heroEl = document.getElementById("hero");
+  var heroInnerEl = document.getElementById("hero-inner");
+  if(heroEl && heroInnerEl){
+    var heroTicking = false;
+    function updateHero(){
+      heroTicking = false;
+      var rect = heroEl.getBoundingClientRect();
+      var scrollable = rect.height - window.innerHeight;
+      if(scrollable <= 0){ heroInnerEl.style.opacity = "1"; heroInnerEl.style.transform = "none"; return; }
+      var scrolled = Math.max(0, -rect.top);
+      var t = Math.min(1, scrolled / scrollable);
+      var fadeT = Math.min(1, t / 0.6); /* fully faded ~60% through the pinned range */
+      heroInnerEl.style.opacity = String(1 - fadeT);
+      heroInnerEl.style.transform = "translateY(" + (fadeT * -22) + "px) scale(" + (1 + fadeT * 0.05) + ")";
+      heroInnerEl.style.pointerEvents = fadeT > 0.6 ? "none" : "auto";
+    }
+    function onHeroScroll(){
+      if(!heroTicking){ heroTicking = true; requestAnimationFrame(updateHero); }
+    }
+    window.addEventListener("scroll", onHeroScroll, {passive:true});
+    window.addEventListener("resize", onHeroScroll);
+    updateHero();
   }
 
   /* ---- Timeline: progress line + dots that paint in as you scroll ---- */
