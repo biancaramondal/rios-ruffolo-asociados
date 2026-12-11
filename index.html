@@ -164,8 +164,11 @@
 
   /* ---------- Hero ---------- */
   .hero{position:relative;color:#f7eeea;height:185vh;}
-  .hero-bg{
+  .hero-pin{
     position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
     background:
       radial-gradient(120% 90% at 85% 10%, rgba(255,210,190,.14), transparent 55%),
       linear-gradient(115deg, rgba(44,26,21,.90) 0%, rgba(28,16,13,.93) 38%, rgba(20,12,10,.96) 100%),
@@ -185,7 +188,7 @@
     background:radial-gradient(60% 50% at 50% 100%, rgba(0,0,0,.55), transparent 70%);
   }
   .hero-inner{
-    position:sticky;top:0;z-index:1;height:100vh;min-height:560px;
+    position:relative;z-index:1;height:100%;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:90px 0 70px;text-align:center;
     will-change:opacity, transform;
@@ -602,19 +605,21 @@
 <main id="inicio">
 
   <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="wrap hero-inner" id="hero-inner">
-      <p class="kicker">Escribanía en Mendoza</p>
-      <h1>Cada firma,<br>con todo en orden.</h1>
-      <p>Escrituras, sucesiones y poderes para particulares y empresas. Consultá antes de firmar, por WhatsApp o por teléfono.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-        <a class="btn btn-ghost" id="tel-link-1" href="#">Llamar</a>
+    <div class="hero-pin">
+      <div class="hero-bg"></div>
+      <div class="wrap hero-inner" id="hero-inner">
+        <p class="kicker">Escribanía en Mendoza</p>
+        <h1>Cada firma,<br>con todo en orden.</h1>
+        <p>Escrituras, sucesiones y poderes para particulares y empresas. Consultá antes de firmar, por WhatsApp o por teléfono.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a class="btn btn-ghost" id="tel-link-1" href="#">Llamar</a>
+        </div>
+        <a class="scroll-cue" href="#servicios">
+          Bajá y mirá cómo se arma
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </a>
       </div>
-      <a class="scroll-cue" href="#servicios">
-        Bajá y mirá cómo se arma
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
-      </a>
     </div>
   </section>
 
