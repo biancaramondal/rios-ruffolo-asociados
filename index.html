@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ríos Ruffolo &amp; Asociados · Escribanía en Mendoza</title>
+<meta name="claude:search" content="Réplica de una landing page de una escribanía (notaría) en Mendoza, Argentina. Tiene un héroe a pantalla completa, una sección de scroll con imágenes fijas, pestañas de servicios por tipo de cliente, una línea de tiempo del proceso, un formulario interactivo que arma un mensaje de WhatsApp con la documentación necesaria, preguntas frecuentes en acordeón y un asistente de chat flotante. Estilo editorial en tono borgoña sobre crema, con modo claro y oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3efe8;
+    --surface:#ffffff;
+    --surface-2:#eae2d7;
+    --text:#211f1b;
+    --muted:rgba(33,31,27,.68);
+    --muted-2:rgba(33,31,27,.5);
+    --accent:#7a2230;
+    --accent-2:#5c1a25;
+    --accent-ink:#fbf5f0;
+    --border:rgba(33,31,27,.14);
+    --radius:16px;
+    --maxw:1180px;
+    --font-display:'Figtree', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-body:'Figtree', ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#161010;
+      --surface:#201818;
+      --surface-2:#271d1c;
+      --text:#f5ece6;
+      --muted:rgba(245,236,230,.72);
+      --muted-2:rgba(245,236,230,.52);
+      --accent:#c36a71;
+      --accent-2:#d98890;
+      --accent-ink:#241717;
+      --border:rgba(245,236,230,.14);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#161010;
+    --surface:#201818;
+    --surface-2:#271d1c;
+    --text:#f5ece6;
+    --muted:rgba(245,236,230,.72);
+    --muted-2:rgba(245,236,230,.52);
+    --accent:#c36a71;
+    --accent-2:#d98890;
+    --accent-ink:#241717;
+    --border:rgba(245,236,230,.14);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:18px;padding-right:18px;} }
+
+  h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  [data-theme="dark"] .eyebrow, @media (prefers-color-scheme:dark){ .eyebrow{color:var(--accent-2);} }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 22px;border-radius:10px;font-weight:500;font-size:15px;
+    border:1px solid transparent;cursor:pointer;text-decoration:none;
+    transition:transform .15s ease, filter .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);}
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
+  .btn-ghost:hover{background:var(--surface-2);}
+  .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:8px;}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 0;
+  }
+  .brand{font-family:var(--font-display);font-weight:700;font-size:17px;text-decoration:none;line-height:1.2;margin-right:16px;}
+  .nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;}
+  .nav-links a{font-size:14.5px;text-decoration:none;color:var(--muted);transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .theme-toggle, .menu-toggle{
+    width:38px;height:38px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;flex:none;padding:0;
+  }
+  .menu-toggle{display:none;margin-left:10px;}
+  @media (max-width:860px){
+    .nav-links, .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* theme icon: sun with rays that morphs into a crescent moon */
+  .theme-icon{width:17px;height:17px;overflow:visible;}
+  .theme-icon .disc{
+    cx:var(--cutx, 34px); cy:var(--cuty, -8px); r:7.6px;
+    transition:cx .35s ease, cy .35s ease;
+  }
+  :root[data-theme="dark"] .theme-icon .disc{ --cutx:17.6px; --cuty:6.4px; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-icon .disc{ --cutx:17.6px; --cuty:6.4px; } }
+  .theme-icon .rays{transition:opacity .25s ease;}
+  :root[data-theme="dark"] .theme-icon .rays{opacity:0;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-icon .rays{opacity:0;} }
+  .theme-icon .ray{transform-origin:12px 12px;}
+
+  /* hamburger: two bars that morph into an X */
+  .menu-toggle .bar-wrap{position:relative;display:block;width:18px;height:11px;}
+  .menu-toggle .bar{position:absolute;inset-inline:0;height:1.5px;background:currentColor;transition:transform .25s ease;}
+  .menu-toggle .bar.b1{top:0;}
+  .menu-toggle .bar.b2{bottom:0;}
+  .menu-toggle[aria-expanded="true"] .bar.b1{transform:translateY(4.75px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] .bar.b2{transform:translateY(-4.75px) rotate(-45deg);}
+
+  #mobile-panel{
+    position:fixed;inset:0;z-index:50;background:#120b09;color:#f7eeea;
+    display:flex;flex-direction:column;
+    transform:translateY(-8px);opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  #mobile-panel.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+  #mobile-panel .mp-top{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  #mobile-panel .mp-top .brand{color:#f7eeea;}
+  #mobile-panel .theme-toggle{background:transparent;border-color:rgba(255,255,255,.3);color:#f7eeea;}
+  #mobile-panel .menu-toggle{background:transparent;border-color:rgba(255,255,255,.3);color:#f7eeea;}
+  #mobile-panel nav{flex:1;padding:8px 24px 0;overflow-y:auto;}
+  #mobile-panel ul{list-style:none;margin:0;padding:0;}
+  #mobile-panel li{border-bottom:1px solid rgba(255,255,255,.14);}
+  #mobile-panel a{display:block;text-decoration:none;color:#f7eeea;font-size:24px;font-weight:500;padding:18px 0;}
+  #mobile-panel .mp-cta{padding:20px 24px 28px;}
+  #mobile-panel .mp-cta .btn{display:flex;width:100%;justify-content:center;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#f7eeea;
+    background:
+      radial-gradient(120% 90% at 85% 10%, rgba(255,210,190,.10), transparent 55%),
+      linear-gradient(115deg,#2c1a15 0%,#1c100d 38%,#140c0a 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 2px, transparent 2px, transparent 14px),
+      linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.08) 45%, rgba(0,0,0,.65));
+    mix-blend-mode:soft-light;
+    opacity:.9;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 50% at 50% 100%, rgba(0,0,0,.55), transparent 70%);
+  }
+  .hero-inner{position:relative;z-index:1;padding:90px 0 150px;text-align:center;}
+  .hero .kicker{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e8b9a9;}
+  .hero h1{
+    font-size:clamp(38px, 6.4vw, 80px);font-weight:600;line-height:1.04;margin:18px auto 22px;max-width:16ch;
+  }
+  .hero p{font-size:18px;color:rgba(247,238,234,.86);max-width:46ch;margin:0 auto 34px;}
+  .hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .hero .btn-ghost{background:rgba(255,255,255,.06);color:#f7eeea;border-color:rgba(255,255,255,.28);}
+  .hero .btn-ghost:hover{background:rgba(255,255,255,.12);}
+  .scroll-cue{
+    position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.95);color:#1c100d;
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;
+    text-decoration:none;
+  }
+  .scroll-cue svg{width:13px;height:13px;}
+
+  /* ---------- Story (scrollytelling) ---------- */
+  .story{position:relative;background:var(--bg);}
+  .story .wrap{padding-top:10px;padding-bottom:10px;}
+  .story-card{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;
+    min-height:560px;padding:70px 0;
+  }
+  .story-card + .story-card{border-top:1px solid var(--border);}
+  .story-text{padding-top:10px;max-width:32ch;}
+  .story-text .tag{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px;}
+  .story-text h3{font-size:clamp(26px,3vw,36px);font-weight:600;margin-bottom:10px;}
+  .story-text p{color:var(--muted);font-size:16px;margin:0;}
+  .story-text .skip{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--muted-2);text-decoration:underline;text-underline-offset:3px;}
+  .story-visual{
+    position:sticky;top:96px;height:420px;border-radius:20px;overflow:hidden;
+    display:flex;align-items:flex-end;padding:22px;color:#f7eeea;
+  }
+  .story-visual .cap{font-size:13px;color:rgba(247,238,234,.85);}
+  .v-leer{background:linear-gradient(150deg,#4b2a22,#231310);}
+  .v-protocolo{background:linear-gradient(150deg,#3a2a1a,#1c140c);}
+  .v-mesa{background:linear-gradient(150deg,#33201d,#180f0d);}
+  @media (max-width:860px){
+    .story-card{grid-template-columns:1fr;gap:20px;min-height:0;padding:34px 0;}
+    .story-text{max-width:none;padding-top:0;}
+    .story-visual{position:relative;top:auto;height:260px;}
+  }
+
+  /* ---------- Consulta band ---------- */
+  .band{
+    background:linear-gradient(180deg,#1c100d,#120b09);
+    color:#f7eeea;text-align:center;padding:60px 0;
+  }
+  .band h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:10px;}
+  .band p{color:rgba(247,238,234,.78);margin:0 0 26px;}
+  .band .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .band .btn-ghost{background:rgba(255,255,255,.06);color:#f7eeea;border-color:rgba(255,255,255,.28);}
+  @media (max-width:860px){
+    /* floating rounded card that peeks over the previous photo, like the mobile demo */
+    .band{
+      margin:-64px 16px 28px;border-radius:22px;padding:34px 22px;
+      background:linear-gradient(180deg,#2b1a16,#1c110e);
+      box-shadow:0 20px 44px rgba(0,0,0,.45);
+      position:relative;z-index:1;
+    }
+  }
+
+  /* ---------- Generic section ---------- */
+  section{padding:90px 0;}
+  .section-head{max-width:640px;margin-bottom:46px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);font-weight:600;margin:12px 0 14px;}
+  .section-head p{color:var(--muted);font-size:16.5px;margin:0;}
+
+  /* ---------- Servicios ---------- */
+  .serv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start;}
+  .serv-visual{
+    position:sticky;top:96px;border-radius:18px;height:340px;overflow:hidden;position:relative;
+    background:linear-gradient(150deg,#4a3420,#241a10);
+    display:flex;align-items:flex-end;padding:20px;color:#f6ece2;
+  }
+  .tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:30px;flex-wrap:wrap;}
+  .tab{
+    background:none;border:none;padding:10px 4px;margin-right:18px;font-size:15px;color:var(--muted);
+    border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px;
+  }
+  .tab[aria-selected="true"]{color:var(--text);border-color:var(--accent);font-weight:600;}
+  .serv-list{list-style:none;margin:0;padding:0;}
+  .serv-list article{
+    display:grid;grid-template-columns:180px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--border);
+  }
+  .serv-list li:first-child article{border-top:1px solid var(--border);}
+  .serv-list h3{font-size:17px;font-weight:600;}
+  .serv-list p{margin:0 0 12px;color:var(--muted);font-size:15px;max-width:48ch;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .pill{
+    font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);
+    padding:4px 10px;border-radius:999px;
+  }
+  @media (max-width:860px){
+    .serv-grid{grid-template-columns:1fr;}
+    .serv-visual{position:relative;top:auto;height:220px;}
+    .serv-list article{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* ---------- Criterio ---------- */
+  .criterio h2{font-size:clamp(28px,4vw,46px);line-height:1.12;margin-bottom:22px;}
+  .criterio h2 .thin{font-weight:300;display:block;}
+  .criterio h2 .bold{font-weight:700;display:block;}
+  .criterio-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:34px;}
+  .criterio p.lead{color:var(--muted);font-size:17px;max-width:46ch;}
+  .criterio-visual{
+    border-radius:18px;height:300px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#6a7257,#2c3122);
+    display:flex;align-items:flex-end;padding:20px;color:#f3f3ee;
+  }
+  @media (max-width:860px){ .criterio-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Como trabajamos ---------- */
+  .timeline{list-style:none;margin:40px 0 0;padding:0;position:relative;}
+  .timeline::before{
+    content:"";position:absolute;left:13px;top:10px;bottom:10px;width:1px;background:var(--border);
+  }
+  .timeline li{position:relative;padding:0 0 42px 48px;}
+  .timeline li:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;background:var(--bg);
+  }
+  .t-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .timeline h3{font-size:17px;font-weight:600;margin-bottom:6px;}
+  .timeline p{margin:0;color:var(--muted);font-size:15px;max-width:52ch;}
+  .notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px;padding-top:40px;border-top:1px solid var(--border);}
+  .notes-grid h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+  .notes-grid p{margin:0;color:var(--muted);font-size:14.5px;}
+  @media (max-width:640px){ .notes-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Tu consulta ---------- */
+  .consulta-head{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start;margin-bottom:40px;}
+  .consulta-visual{border-radius:18px;height:260px;background:linear-gradient(150deg,#caa96f,#8a6a3a);position:relative;overflow:hidden;}
+  @media (max-width:860px){ .consulta-head{grid-template-columns:1fr;} .consulta-visual{height:200px;} }
+
+  .panel{
+    background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;
+  }
+  .panel h3{font-size:16px;font-weight:600;margin-bottom:16px;}
+  .block + .block{margin-top:34px;padding-top:34px;border-top:1px solid var(--border);}
+
+  .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .choice-grid.two{grid-template-columns:repeat(2,1fr);max-width:420px;}
+  .choice{
+    text-align:left;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface);
+    cursor:pointer;font-family:inherit;color:var(--text);
+  }
+  .choice strong{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px;}
+  .choice span{font-size:12.5px;color:var(--muted);}
+  .choice[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  @media (max-width:640px){ .choice-grid{grid-template-columns:1fr 1fr;} }
+
+  .need-empty{
+    background:var(--surface-2);border-radius:12px;padding:18px;color:var(--muted);font-size:14.5px;
+  }
+  .need-empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:4px;}
+  .need-list{list-style:none;margin:0;padding:0;}
+  .need-row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 0;border-top:1px solid var(--border);
+  }
+  .need-row:first-child{border-top:none;}
+  .need-row span{font-size:14.5px;font-weight:600;}
+  .have-btn{
+    flex:none;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;
+  }
+  .have-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+
+  textarea{
+    width:100%;border:1px solid var(--border);border-radius:12px;padding:14px;font-family:inherit;
+    font-size:14.5px;color:var(--text);background:var(--surface);resize:vertical;min-height:90px;
+  }
+  .char-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted-2);margin-top:6px;}
+  .note-small{font-size:12.5px;color:var(--muted-2);margin-top:6px;}
+
+  .summary-box{background:var(--surface-2);border-radius:14px;padding:22px;margin-top:10px;}
+  .summary-box h3{margin-bottom:10px;}
+  .summary-box p{margin:0 0 8px;font-size:14.5px;color:var(--text);}
+  .summary-box p strong{font-weight:600;}
+  .summary-box .muted-line{color:var(--muted);}
+  .summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start;}
+  .faq-item{border-top:1px solid var(--border);}
+  .faq-item:last-child{border-bottom:1px solid var(--border);}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:none;border:none;padding:20px 0;text-align:left;font-size:16px;font-weight:500;
+    color:var(--text);cursor:pointer;font-family:inherit;
+  }
+  .faq-q .ico{
+    flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .faq-q .ico::before, .faq-q .ico::after{content:"";position:absolute;background:var(--text);}
+  .faq-q .ico::before{width:10px;height:1.4px;}
+  .faq-q .ico::after{width:1.4px;height:10px;transition:transform .2s ease;}
+  .faq-item.open .faq-q .ico::after{transform:rotate(90deg);opacity:0;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a p{margin:0 0 22px;color:var(--muted);font-size:15px;max-width:60ch;}
+  @media (max-width:860px){ .faq-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Contacto ---------- */
+  .contact{
+    background:radial-gradient(90% 70% at 50% 0%, #241412, #140c0a);color:#f7eeea;text-align:center;
+  }
+  .contact .eyebrow{color:#e8b9a9;}
+  .contact h2{font-size:clamp(28px,4vw,42px);font-weight:600;margin:12px 0 14px;}
+  .contact p.lead{color:rgba(247,238,234,.78);max-width:46ch;margin:0 auto 30px;}
+  .contact .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:50px;}
+  .contact .btn-ghost{background:rgba(255,255,255,.06);color:#f7eeea;border-color:rgba(255,255,255,.28);}
+  .contact-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:left;
+    border-top:1px solid rgba(255,255,255,.14);padding-top:40px;
+  }
+  .contact-grid h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,238,234,.6);margin-bottom:10px;}
+  .contact-grid .big{font-size:19px;font-weight:600;margin-bottom:4px;}
+  .contact-grid .small{font-size:13.5px;color:rgba(247,238,234,.6);}
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;text-align:center;} }
+
+  /* ---------- Footer ---------- */
+  footer{background:#120b09;color:#f7eeea;padding:80px 0 0;}
+  .footer-top{text-align:center;padding-bottom:40px;}
+  .footer-top h2{font-size:clamp(28px,5vw,44px);font-weight:600;margin-bottom:10px;}
+  .footer-top p{color:rgba(247,238,234,.7);margin:0;}
+  .footer-nav{
+    display:flex;justify-content:center;gap:26px;flex-wrap:wrap;list-style:none;margin:0;padding:26px 0;
+    border-top:1px solid rgba(255,255,255,.12);
+  }
+  .footer-nav a{color:rgba(247,238,234,.82);text-decoration:none;font-size:14px;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);padding:22px 0;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:12.5px;color:rgba(247,238,234,.55);
+  }
+  .footer-bottom .tag{letter-spacing:.08em;text-transform:uppercase;font-size:11px;}
+
+  /* ---------- Chat widget ---------- */
+  .chat-fab{
+    position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.28);
+  }
+  .chat-fab svg{width:26px;height:26px;}
+  .chat-panel{
+    position:fixed;right:22px;bottom:90px;z-index:50;width:min(360px, calc(100vw - 32px));
+    max-height:min(560px, calc(100vh - 140px));background:var(--surface);border:1px solid var(--border);
+    border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;
+  }
+  .chat-panel.open{display:flex;}
+  .chat-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;
+    background:var(--accent);color:var(--accent-ink);
+  }
+  .chat-head .title{font-size:14.5px;font-weight:600;}
+  .chat-head .sub{font-size:12px;opacity:.85;}
+  .chat-head button{background:none;border:none;color:inherit;cursor:pointer;font-size:18px;line-height:1;}
+  .chat-log{padding:16px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;min-height:120px;}
+  .msg{font-size:13.5px;padding:10px 13px;border-radius:12px;max-width:85%;line-height:1.4;}
+  .msg.bot{background:var(--surface-2);align-self:flex-start;border-bottom-left-radius:3px;}
+  .msg.user{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:3px;}
+  .quick-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px;}
+  .quick-btn{
+    font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+    color:var(--text);cursor:pointer;
+  }
+  .chat-form{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);}
+  .chat-form input{
+    flex:1;border:1px solid var(--border);border-radius:999px;padding:10px 14px;font-size:13.5px;
+    background:var(--surface);color:var(--text);
+  }
+  .chat-form button{
+    background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:10px 16px;
+    font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .chat-wa{display:block;text-align:center;padding:10px;font-size:12.5px;color:var(--muted);text-decoration:none;border-top:1px solid var(--border);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="#inicio">Ríos Ruffolo &amp; Asociados</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#consulta">Tu consulta</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm nav-cta" id="wa-nav" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a tema oscuro">
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <mask id="moon-cut"><rect width="24" height="24" fill="#fff"></rect><circle class="disc" cx="34" cy="-8" r="7.6" fill="#000"></circle></mask>
+          <g mask="url(#moon-cut)"><circle cx="12" cy="12" r="8.6" fill="currentColor"></circle></g>
+          <g class="rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(0deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(45deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(90deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(135deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(180deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(225deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(270deg)"></line>
+            <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(315deg)"></line>
+          </g>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false">
+        <span class="bar-wrap"><span class="bar b1"></span><span class="bar b2"></span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-panel">
+    <div class="mp-top">
+      <a class="brand" href="#inicio">Ríos Ruffolo &amp; Asociados</a>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle-mobile" type="button" aria-label="Cambiar a tema oscuro">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <mask id="moon-cut-m"><rect width="24" height="24" fill="#fff"></rect><circle class="disc" cx="34" cy="-8" r="7.6" fill="#000"></circle></mask>
+            <g mask="url(#moon-cut-m)"><circle cx="12" cy="12" r="8.6" fill="currentColor"></circle></g>
+            <g class="rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(0deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(45deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(90deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(135deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(180deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(225deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(270deg)"></line>
+              <line class="ray" x1="12" y1="1.5" x2="12" y2="3.8" style="transform:rotate(315deg)"></line>
+            </g>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-close" type="button" aria-label="Cerrar el menú" aria-expanded="true">
+          <span class="bar-wrap"><span class="bar b1"></span><span class="bar b2"></span></span>
+        </button>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#consulta">Tu consulta</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="mp-cta">
+      <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="kicker">Escribanía en Mendoza</p>
+      <h1>Cada firma,<br>con todo en orden.</h1>
+      <p>Escrituras, sucesiones y poderes para particulares y empresas. Consultá antes de firmar, por WhatsApp o por teléfono.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="btn btn-ghost" id="tel-link-1" href="#">Llamar</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#servicios">
+      Bajá y mirá cómo se arma
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+    </a>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <article class="story-card">
+        <div class="story-text">
+          <h3>Leer antes de firmar</h3>
+          <p>Repasamos la escritura con cada parte, línea por línea.</p>
+          <a class="skip" href="#servicios">Saltar esta parte →</a>
+        </div>
+        <div class="story-visual v-leer">
+          <span class="cap">Manos firmando una escritura, con el sello y la almohadilla sobre la mesa</span>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-text">
+          <p class="tag">El protocolo</p>
+          <h3>El protocolo</h3>
+          <p>Cada acto queda asentado y guardado en el protocolo.</p>
+        </div>
+        <div class="story-visual v-protocolo">
+          <span class="cap">Archivo de la escribanía, con los tomos del protocolo encuadernados</span>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-text">
+          <p class="tag">La mesa de firma</p>
+          <h3>La mesa de firma</h3>
+          <p>Todas las partes, en la misma mesa y a la misma hora.</p>
+        </div>
+        <div class="story-visual v-mesa">
+          <span class="cap">Sala de firmas, con la mesa y los documentos preparados</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Consultá antes de firmar</h2>
+      <p>Contanos qué trámite tenés y te decimos qué hace falta.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="btn btn-ghost" id="tel-link-2" href="#">Llamar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2>Lo que hacemos, para cada caso</h2>
+        <p>Escrituras, sucesiones y poderes. Elegí desde dónde llegás y mirá qué cubre la escribanía.</p>
+      </div>
+      <div class="serv-grid">
+        <div class="serv-visual">
+          <span class="cap" style="font-size:13px;opacity:.85;">Llaves de una casa sobre una carpeta atada con cinta</span>
+        </div>
+        <div>
+          <div class="tabs" role="tablist" aria-label="Servicios según quién consulta">
+            <button class="tab" role="tab" aria-selected="true" data-tab="particulares">Particulares</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="empresas">Empresas</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="inmobiliarias">Inmobiliarias</button>
+          </div>
+          <ul class="serv-list" id="serv-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="criterio">
+    <div class="wrap">
+      <p class="eyebrow">Criterio</p>
+      <h2><span class="thin">Firmar lleva un minuto.</span><span class="bold">Prepararlo, lo que haga falta.</span></h2>
+      <div class="criterio-grid">
+        <p class="lead">Una escritura bien hecha se nota años después, cuando hay que vender, heredar o hipotecar. Por eso cada parte sabe qué firma y por qué, en palabras claras.</p>
+        <div class="criterio-visual">
+          <div>
+            <div style="font-weight:600;font-size:16px;margin-bottom:4px;">Mendoza</div>
+            <div style="font-size:13.5px;opacity:.85;">Atendemos en Mendoza a particulares, empresas e inmobiliarias.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabajamos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2>De la primera consulta a la escritura inscripta</h2>
+        <p>Cada trámite tiene su ritmo, pero el recorrido es este.</p>
+      </div>
+      <ul class="timeline">
+        <li><span class="t-dot"></span><h3>La consulta</h3><p>Nos contás qué necesitás por WhatsApp o por teléfono y vemos qué acto corresponde.</p></li>
+        <li><span class="t-dot"></span><h3>La documentación</h3><p>Te pasamos la lista de lo que hace falta y pedimos los certificados de los registros.</p></li>
+        <li><span class="t-dot"></span><h3>El borrador</h3><p>Cada parte recibe el texto antes de la firma para leerlo con tiempo y preguntar.</p></li>
+        <li><span class="t-dot"></span><h3>La firma</h3><p>Se firma en la escribanía, con DNI, todas las partes juntas o con su apoderado.</p></li>
+        <li><span class="t-dot"></span><h3>La inscripción</h3><p>Inscribimos la escritura en el registro que corresponde y te avisamos cuando está.</p></li>
+      </ul>
+      <div class="notes-grid">
+        <div>
+          <h3>Honorarios</h3>
+          <p>Dependen del acto y del arancel notarial de Mendoza. Consultalos antes de empezar, con los datos de tu operación.</p>
+        </div>
+        <div>
+          <h3>Reserva</h3>
+          <p>El escribano tiene secreto profesional: lo que nos contás sobre tu caso queda en la escribanía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="consulta">
+    <div class="wrap">
+      <div class="consulta-head">
+        <div class="section-head" style="margin-bottom:0;">
+          <p class="eyebrow">Tu consulta</p>
+          <h2>Prepará la consulta antes de escribirnos</h2>
+          <p>Elegí el trámite, marcá lo que ya tenés y mandanos el resumen. Sin datos personales: eso lo vemos después.</p>
+        </div>
+        <div class="consulta-visual">
+          <span class="cap" style="position:absolute;bottom:14px;left:16px;color:#2a1e0f;font-size:12.5px;opacity:.8;">Carpeta y anotador para preparar la documentación</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="block">
+          <h3>Qué trámite</h3>
+          <div class="choice-grid" id="tramite-grid" role="radiogroup" aria-label="Qué trámite"></div>
+        </div>
+        <div class="block">
+          <h3>Quién consulta</h3>
+          <div class="choice-grid two" id="quien-grid" role="radiogroup" aria-label="Quién consulta">
+            <button class="choice" role="radio" data-quien="particular"><strong>Particular</strong></button>
+            <button class="choice" role="radio" data-quien="empresa"><strong>Empresa</strong></button>
+          </div>
+        </div>
+        <div class="block">
+          <h3>Qué tenés</h3>
+          <div id="need-wrap"></div>
+        </div>
+        <div class="block">
+          <label for="nota" style="display:block;font-size:14.5px;font-weight:600;margin-bottom:10px;">Algo más que quieras contarnos (opcional)</label>
+          <textarea id="nota" maxlength="280" placeholder="Por ejemplo: la operación es con una inmobiliaria y ya hay boleto."></textarea>
+          <div class="char-row">
+            <span>Sin nombres, DNI ni direcciones: solo el contexto del trámite.</span>
+            <span><span id="char-count">0</span>/280 caracteres</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="summary-box" id="summary-box">
+            <h3>Tu consulta</h3>
+            <p class="muted-line" id="summary-text">Todavía no marcaste nada: no pasa nada, lo vemos juntos.</p>
+          </div>
+          <div class="summary-actions">
+            <a class="btn btn-primary" id="wa-form" href="#" target="_blank" rel="noopener">Enviar por WhatsApp →</a>
+            <button class="btn btn-ghost" id="reset-form" type="button">Empezar de nuevo</button>
+          </div>
+          <p class="note-small">Queda guardado en este navegador; en la versión final se suma al circuito de la escribanía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="section-head" style="margin-bottom:0;">
+          <p class="eyebrow">Preguntas</p>
+          <h2>Lo que más nos preguntan</h2>
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contacto</p>
+      <h2>Consultá antes de firmar</h2>
+      <p class="lead">Escribinos o llamanos y te decimos qué necesitás para tu trámite.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="btn btn-ghost" id="tel-link-3" href="#">Llamar</a>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <h3>WhatsApp</h3>
+          <div class="big"><a class="wa-link" href="#" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">+54 9 260 453-9393</a></div>
+          <div class="small">Se abre en otra pestaña</div>
+        </div>
+        <div>
+          <h3>Teléfono</h3>
+          <div class="big"><a id="tel-link-4" href="#" style="color:inherit;text-decoration:none;">+54 9 260 453-9393</a></div>
+          <div class="small">El mismo número, para llamadas</div>
+        </div>
+        <div>
+          <h3>Dónde</h3>
+          <div class="big">Mendoza</div>
+          <div class="small">La dirección te la pasamos al coordinar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-top">
+    <h2>Ríos Ruffolo &amp; Asociados</h2>
+    <p>Escribanía en Mendoza. Escrituras, sucesiones y poderes para particulares y empresas.</p>
+  </div>
+  <div class="wrap">
+    <ul class="footer-nav">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+      <li><a href="#consulta">Tu consulta</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="footer-bottom">
+      <span>© 2026 Ríos Ruffolo &amp; Asociados · Escribanía en Mendoza</span>
+      <span>Los textos y las fotos son de ejemplo y se ajustan con vos.</span>
+      <span class="tag">Réplica de maqueta de ejemplo</span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chat-fab" type="button" aria-label="Abrir el chat">
+  <svg viewBox="0 0 24 24" width="26" height="26">
+    <rect x="3.75" y="8.25" width="16.5" height="12" rx="4.25" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+    <path d="M12 8.25V6.4M2 12.75v2.5M22 12.75v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+    <rect x="8.1" y="12.1" width="2.3" height="4" rx="1.15" fill="currentColor"></rect>
+    <rect x="13.6" y="12.1" width="2.3" height="4" rx="1.15" fill="currentColor"></rect>
+    <path d="M12 .9c.2 1.5.9 2.2 2.4 2.4-1.5.2-2.2.9-2.4 2.4-.2-1.5-.9-2.2-2.4-2.4C11.1 3.1 11.8 2.4 12 .9Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Asistente de Ríos Ruffolo &amp; Asociados">
+  <div class="chat-head">
+    <div>
+      <div class="title">Asistente de Ríos Ruffolo &amp; Asociados</div>
+      <div class="sub">Respuestas rápidas</div>
+    </div>
+    <button type="button" id="chat-close" aria-label="Cerrar el chat">✕</button>
+  </div>
+  <div class="chat-log" id="chat-log">
+    <div class="msg bot">Hola. Te ayudo con lo básico de tu trámite; lo puntual lo vemos por WhatsApp.</div>
+  </div>
+  <div class="quick-row" id="quick-row"></div>
+  <form class="chat-form" id="chat-form">
+    <label for="chat-input" class="sr-only" style="position:absolute;left:-9999px;">Tu pregunta</label>
+    <input id="chat-input" type="text" placeholder="Escribí tu pregunta" autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+  <a class="chat-wa wa-link" href="#" target="_blank" rel="noopener">Seguir por WhatsApp (se abre en otra pestaña)</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA_NUMBER = "5492604539393";
+  var WA_BASE_TEXT = "Hola, quería hacer una consulta a la escribanía.";
+
+  function waUrl(text){
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+  document.querySelectorAll(".wa-link").forEach(function(a){ a.href = waUrl(WA_BASE_TEXT); });
+  document.querySelectorAll("#tel-link-1,#tel-link-2,#tel-link-3,#tel-link-4").forEach(function(a){ a.href = "tel:+" + WA_NUMBER; });
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll(".theme-toggle");
+  function applyTheme(t){
+    if(t){ root.setAttribute("data-theme", t); } else { root.removeAttribute("data-theme"); }
+    var dark = t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeBtns.forEach(function(b){ b.setAttribute("aria-label", dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"); });
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem("rr-theme"); }catch(e){}
+  applyTheme(saved);
+  themeBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var current = root.getAttribute("data-theme");
+      var dark = current === "dark" || (!current && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = dark ? "light" : "dark";
+      applyTheme(next);
+      try{ localStorage.setItem("rr-theme", next); }catch(e){}
+    });
+  });
+
+  /* ---------- Mobile menu (full-screen overlay) ---------- */
+  var menuBtn = document.getElementById("menu-toggle");
+  var menuCloseBtn = document.getElementById("menu-close");
+  var panel = document.getElementById("mobile-panel");
+  function openMenu(){
+    panel.classList.add("open");
+    menuBtn.setAttribute("aria-expanded","true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu(){
+    panel.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
+  }
+  menuBtn.addEventListener("click", openMenu);
+  menuCloseBtn.addEventListener("click", closeMenu);
+  panel.querySelectorAll("nav a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  panel.querySelector(".mp-cta a").addEventListener("click", closeMenu);
+
+  /* ---------- Servicios tabs ---------- */
+  var SERVICIOS = {
+    particulares: [
+      {h:"Escrituras", p:"Compraventa, donación e hipoteca de inmuebles. Antes de firmar revisamos los antecedentes del inmueble.", tags:["Compraventa","Donación","Hipoteca"]},
+      {h:"Sucesiones", p:"Ordenamos la documentación de la familia y hacemos las escrituras que la sucesión necesita para los bienes.", tags:["Inmuebles heredados","Partición entre herederos"]},
+      {h:"Poderes", p:"Generales o especiales, para que otra persona firme o haga un trámite cuando vos no podés estar.", tags:["Para vender","Para trámites","Para bancos"]}
+    ],
+    empresas: [
+      {h:"Escrituras", p:"Compra de inmuebles para la empresa y garantías hipotecarias, con la documentación societaria revisada.", tags:["Compra de inmuebles","Garantías"]},
+      {h:"Poderes", p:"Poderes de administración y especiales para representantes, apoderados y gestores de la empresa.", tags:["Administración","Representación"]},
+      {h:"Sucesiones", p:"Cuando el titular de un bien de la empresa familiar fallece, ordenamos la transmisión con los herederos.", tags:["Empresa familiar"]}
+    ],
+    inmobiliarias: [
+      {h:"La escritura de tu operación", p:"Cuando la operación ya tiene boleto, coordinamos con comprador, vendedor e inmobiliaria la fecha y la documentación de la escritura.", tags:["Coordinación de la firma","Estudio de títulos"]},
+      {h:"Poderes para operar", p:"Si una de las partes no puede estar en la firma, preparamos el poder para que la operación siga.", tags:["Vendedor ausente","Comprador del exterior"]}
+    ]
+  };
+  var servList = document.getElementById("serv-list");
+  function renderServ(key){
+    var items = SERVICIOS[key] || [];
+    servList.innerHTML = items.map(function(it){
+      return '<li><article><h3>'+it.h+'</h3><p>'+it.p+'</p><div class="tag-row">'+
+        it.tags.map(function(t){ return '<span class="pill">'+t+'</span>'; }).join("") +
+        '</div></article></li>';
+    }).join("");
+  }
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      renderServ(tab.getAttribute("data-tab"));
+    });
+  });
+  renderServ("particulares");
+
+  /* ---------- FAQ ---------- */
+  var FAQ = [
+    {q:"¿Cuánto cuesta una escritura?", a:"Depende del acto, del valor de la operación y del arancel notarial de Mendoza; los impuestos y certificados van aparte. Con los datos de tu caso te decimos cuánto es."},
+    {q:"Si compro con una inmobiliaria, ¿puedo elegir la escribanía?", a:"Por costumbre, la escribanía la propone quien compra. Si ya firmaste un boleto, revisá qué dice sobre la escritura y consultanos antes de seguir."},
+    {q:"¿Qué es el estudio de títulos?", a:"Es revisar la historia del inmueble en las escrituras anteriores para confirmar que quien vende puede vender y que no hay nada pendiente."},
+    {q:"¿Cuánto tarda el trámite?", a:"Depende de los certificados que entregan los registros y de que la documentación esté completa. En la consulta te damos una idea para tu caso."},
+    {q:"¿Tengo que ir en persona a firmar?", a:"Sí, cada parte firma en la escribanía con su DNI. Si no podés estar, otra persona puede firmar con un poder."},
+    {q:"¿Atienden a empresas?", a:"Sí: escrituras, poderes y la documentación societaria que acompaña cada acto."}
+  ];
+  var faqList = document.getElementById("faq-list");
+  faqList.innerHTML = FAQ.map(function(item, i){
+    return '<div class="faq-item" data-i="'+i+'">'+
+      '<button class="faq-q" aria-expanded="false"><span>'+item.q+'</span><span class="ico"></span></button>'+
+      '<div class="faq-a"><p>'+item.a+'</p></div>'+
+    '</div>';
+  }).join("");
+  faqList.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+    });
+  });
+
+  /* ---------- Tu consulta ---------- */
+  var TRAMITES = [
+    {id:"compraventa", label:"Compraventa", sub:"Comprar o vender un inmueble",
+      items:["DNI de compradores y vendedores","Escritura anterior del inmueble (título)","Boleto de compraventa, si ya lo firmaron","Impuesto inmobiliario y servicios al día","Constancia de CUIT o CUIL de las partes"]},
+    {id:"donacion", label:"Donación", sub:"Pasar un inmueble en vida",
+      items:["DNI de quien dona y de quien recibe","Escritura anterior del inmueble (título)","Partidas que acrediten el vínculo, si son familia","Impuesto inmobiliario al día"]},
+    {id:"hipoteca", label:"Hipoteca", sub:"Un crédito con garantía",
+      items:["DNI de los titulares","Escritura del inmueble (título)","Aprobación del crédito del banco","Tasación, si ya la tienen"]},
+    {id:"sucesion", label:"Sucesión", sub:"Bienes de un familiar que falleció",
+      items:["DNI de los herederos","Acta de defunción","Partidas de nacimiento o matrimonio que acrediten el vínculo","Escrituras de los inmuebles","Declaratoria de herederos, si ya la tienen"]},
+    {id:"poder", label:"Poder", sub:"Que otra persona firme por vos",
+      items:["DNI de quien da el poder","Nombre completo y DNI de quien lo recibe","Para qué es el poder (vender, administrar, un trámite)","Si es para un inmueble, su escritura"]}
+  ];
+  var EMPRESA_EXTRA = ["Estatuto o contrato social","Última acta de designación de autoridades","Constancia de CUIT de la sociedad"];
+
+  var state = {tramite:null, quien:"particular", have:{}, nota:""};
+  try{
+    var raw = localStorage.getItem("rr-consulta");
+    if(raw){ var saved2 = JSON.parse(raw); if(saved2 && typeof saved2==="object"){ state = Object.assign(state, saved2); } }
+  }catch(e){}
+
+  var tramiteGrid = document.getElementById("tramite-grid");
+  tramiteGrid.innerHTML = TRAMITES.map(function(t){
+    return '<button class="choice" role="radio" data-tramite="'+t.id+'"><strong>'+t.label+'</strong><span>'+t.sub+'</span></button>';
+  }).join("");
+
+  var quienGrid = document.getElementById("quien-grid");
+  var needWrap = document.getElementById("need-wrap");
+  var nota = document.getElementById("nota");
+  var charCount = document.getElementById("char-count");
+  var summaryText = document.getElementById("summary-text");
+  var waForm = document.getElementById("wa-form");
+
+  function currentTramite(){ return TRAMITES.find(function(t){ return t.id === state.tramite; }); }
+  function currentItems(){
+    var t = currentTramite();
+    if(!t) return [];
+    var list = t.items.slice();
+    if(state.quien === "empresa") list = list.concat(EMPRESA_EXTRA);
+    return list;
+  }
+
+  function persist(){
+    try{ localStorage.setItem("rr-consulta", JSON.stringify(state)); }catch(e){}
+  }
+
+  function render(){
+    tramiteGrid.querySelectorAll(".choice").forEach(function(b){
+      b.setAttribute("aria-checked", b.getAttribute("data-tramite") === state.tramite ? "true" : "false");
+    });
+    quienGrid.querySelectorAll(".choice").forEach(function(b){
+      b.setAttribute("aria-checked", b.getAttribute("data-quien") === state.quien ? "true" : "false");
+    });
+    nota.value = state.nota || "";
+    charCount.textContent = (state.nota || "").length;
+
+    var items = currentItems();
+    if(!items.length){
+      needWrap.innerHTML = '<div class="need-empty"><strong>Elegí un trámite para empezar</strong>Con eso armamos la lista de lo que suele hacer falta.</div>';
+    } else {
+      needWrap.innerHTML = '<ul class="need-list">' + items.map(function(label){
+        var have = !!state.have[label];
+        return '<li class="need-row"><span>'+label+'</span>'+
+          '<button class="have-btn" type="button" data-item="'+encodeURIComponent(label)+'" aria-pressed="'+have+'">'+
+          (have ? "Quitar de lo que tenés" : "Lo tengo") + '</button></li>';
+      }).join("") + '</ul>';
+    }
+
+    var tengo = items.filter(function(l){ return state.have[l]; });
+    var falta = items.filter(function(l){ return !state.have[l]; });
+    if(!state.tramite){
+      summaryText.textContent = "Todavía no marcaste nada: no pasa nada, lo vemos juntos.";
+    } else if(!tengo.length && !falta.length){
+      summaryText.textContent = "Todavía no marcaste nada: no pasa nada, lo vemos juntos.";
+    } else {
+      var html = "";
+      if(tengo.length) html += '<strong>Ya tenés:</strong> ' + tengo.join(" · ") + '<br>';
+      if(falta.length) html += '<strong>Todavía no:</strong> ' + falta.join(" · ");
+      summaryText.innerHTML = html || "Todavía no marcaste nada: no pasa nada, lo vemos juntos.";
+    }
+
+    var lines = [WA_BASE_TEXT];
+    var t = currentTramite();
+    if(t) lines.push("Trámite: " + t.label);
+    lines.push("Consulta: " + (state.quien === "empresa" ? "Empresa" : "Particular"));
+    if(t){
+      if(tengo.length) lines.push("Ya tengo: " + tengo.join("; "));
+      if(falta.length) lines.push("Me falta: " + falta.join("; "));
+    }
+    if(state.nota && state.nota.trim()) lines.push("Comentario: " + state.nota.trim());
+    waForm.href = waUrl(lines.join("\n"));
+
+    persist();
+  }
+
+  tramiteGrid.addEventListener("click", function(e){
+    var btn = e.target.closest(".choice");
+    if(!btn) return;
+    state.tramite = btn.getAttribute("data-tramite");
+    state.have = {};
+    render();
+  });
+  quienGrid.addEventListener("click", function(e){
+    var btn = e.target.closest(".choice");
+    if(!btn) return;
+    state.quien = btn.getAttribute("data-quien");
+    render();
+  });
+  needWrap.addEventListener("click", function(e){
+    var btn = e.target.closest(".have-btn");
+    if(!btn) return;
+    var label = decodeURIComponent(btn.getAttribute("data-item"));
+    state.have[label] = !state.have[label];
+    render();
+  });
+  nota.addEventListener("input", function(){
+    state.nota = nota.value.slice(0,280);
+    charCount.textContent = state.nota.length;
+    render();
+  });
+  document.getElementById("reset-form").addEventListener("click", function(){
+    state = {tramite:null, quien:"particular", have:{}, nota:""};
+    try{ localStorage.removeItem("rr-consulta"); }catch(e){}
+    render();
+  });
+
+  render();
+
+  /* ---------- Chat widget ---------- */
+  var chatFab = document.getElementById("chat-fab");
+  var chatPanel = document.getElementById("chat-panel");
+  var chatClose = document.getElementById("chat-close");
+  var chatLog = document.getElementById("chat-log");
+  var quickRow = document.getElementById("quick-row");
+  var chatForm = document.getElementById("chat-form");
+  var chatInput = document.getElementById("chat-input");
+
+  var QUICK = [
+    {q:"¿Qué trámites hacen?", a:"Hacemos escrituras (compraventa, donación e hipoteca), sucesiones y poderes, para particulares, empresas e inmobiliarias."},
+    {q:"¿Qué documentación necesito?", a:"Depende del trámite. Elegilo en “Tu consulta” y armamos la lista, o contanos por WhatsApp y te la pasamos."},
+    {q:"¿Cuánto cuesta?", a:"Depende del acto y del valor de la operación, según el arancel notarial de Mendoza. Con los datos de tu caso te decimos el número."},
+    {q:"¿Dónde están?", a:"Atendemos en Mendoza. La dirección te la pasamos al coordinar la consulta."}
+  ];
+  quickRow.innerHTML = QUICK.map(function(item,i){ return '<button class="quick-btn" type="button" data-i="'+i+'">'+item.q+'</button>'; }).join("");
+
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  chatFab.addEventListener("click", function(){ chatPanel.classList.add("open"); chatInput.focus(); });
+  chatClose.addEventListener("click", function(){ chatPanel.classList.remove("open"); });
+
+  quickRow.addEventListener("click", function(e){
+    var btn = e.target.closest(".quick-btn");
+    if(!btn) return;
+    var item = QUICK[+btn.getAttribute("data-i")];
+    addMsg(item.q, "user");
+    setTimeout(function(){ addMsg(item.a, "bot"); }, 250);
+  });
+
+  chatForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = chatInput.value.trim();
+    if(!val) return;
+    addMsg(val, "user");
+    chatInput.value = "";
+    setTimeout(function(){
+      addMsg("Gracias, tomamos nota. Para una respuesta puntual sobre tu caso, seguimos por WhatsApp.", "bot");
+    }, 300);
+  });
+})();
+</script>
+</body>
+</html>
