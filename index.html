@@ -330,13 +330,24 @@
   .timeline::before{
     content:"";position:absolute;left:13px;top:10px;bottom:10px;width:1px;background:var(--border);
   }
-  .timeline li{position:relative;padding:0 0 42px 48px;}
+  .timeline::after{
+    content:"";position:absolute;left:13px;top:10px;width:1px;
+    height:var(--progress-px, 0px);background:var(--accent);
+    transition:height .12s linear;
+  }
+  .timeline li{position:relative;z-index:1;padding:0 0 42px 48px;}
   .timeline li:last-child{padding-bottom:0;}
   .t-dot{
     position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
-    border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;background:var(--bg);
+    border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--bg);
+    transition:border-color .35s ease, transform .35s ease;
   }
-  .t-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .t-dot::after{
+    content:"";width:6px;height:6px;border-radius:50%;background:var(--border);
+    transition:background-color .35s ease;
+  }
+  .timeline li.painted .t-dot{border-color:var(--accent);transform:scale(1.08);}
+  .timeline li.painted .t-dot::after{background:var(--accent);}
   .timeline h3{font-size:17px;font-weight:600;margin-bottom:6px;}
   .timeline p{margin:0;color:var(--muted);font-size:15px;max-width:52ch;}
   .notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px;padding-top:40px;border-top:1px solid var(--border);}
@@ -1159,6 +1170,37 @@
     revealEls.forEach(function(el){ revealIO.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- Timeline: progress line + dots that paint in as you scroll ---- */
+  var timelineEl = document.querySelector(".timeline");
+  if(timelineEl){
+    var timelineLis = Array.prototype.slice.call(timelineEl.querySelectorAll("li"));
+    var timelineDots = timelineLis.map(function(li){ return li.querySelector(".t-dot"); });
+    var tlTicking = false;
+
+    function updateTimelineProgress(){
+      tlTicking = false;
+      var rect = timelineEl.getBoundingClientRect();
+      var total = rect.height - 20; /* matches ::before/::after top:10 / bottom:10 inset */
+      if(total <= 0) return;
+      var refY = window.innerHeight * 0.62; /* reading line: a bit above center */
+      var passed = refY - (rect.top + 10);
+      passed = Math.max(0, Math.min(total, passed));
+      timelineEl.style.setProperty("--progress-px", passed + "px");
+      timelineLis.forEach(function(li, i){
+        var dot = timelineDots[i];
+        var dotCenter = dot.offsetTop + dot.offsetHeight / 2 - 10; /* relative to the inset origin */
+        if(passed >= dotCenter){ li.classList.add("painted"); }
+        else { li.classList.remove("painted"); }
+      });
+    }
+    function onTimelineScroll(){
+      if(!tlTicking){ tlTicking = true; requestAnimationFrame(updateTimelineProgress); }
+    }
+    window.addEventListener("scroll", onTimelineScroll, {passive:true});
+    window.addEventListener("resize", onTimelineScroll);
+    updateTimelineProgress();
   }
 })();
 </script>
