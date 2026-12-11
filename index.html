@@ -96,10 +96,33 @@
   /* ---------- Header ---------- */
   header.site{
     position:sticky;top:0;z-index:40;
+    background:transparent;
+    backdrop-filter:none;
+    border-bottom:1px solid transparent;
+    margin:0;border-radius:0;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+    transition:background-color .35s ease, backdrop-filter .35s ease, border-color .35s ease,
+               top .35s ease, margin .35s ease, border-radius .35s ease, box-shadow .35s ease, color .35s ease;
+  }
+  header.site:not(.scrolled){ color:#f7eeea; }
+  header.site:not(.scrolled) .brand,
+  header.site:not(.scrolled) .nav-links a{ color:rgba(247,238,234,.92); }
+  header.site:not(.scrolled) .nav-links a:hover{ color:#fff; }
+  header.site:not(.scrolled) .theme-toggle,
+  header.site:not(.scrolled) .menu-toggle,
+  header.site:not(.scrolled) .btn-ghost{
+    background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#f7eeea;
+  }
+  header.site:not(.scrolled) .theme-toggle:hover,
+  header.site:not(.scrolled) .btn-ghost:hover{ background:rgba(255,255,255,.16); }
+  header.site.scrolled{
     background:color-mix(in srgb, var(--bg) 86%, transparent);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border);
+    top:10px;margin:0 12px;border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.16);
   }
+  @media (max-width:640px){ header.site.scrolled{top:8px;margin:0 10px;border-radius:16px;} }
   .nav-row{
     display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:14px 0;
@@ -1183,6 +1206,21 @@
     revealEls.forEach(function(el){ revealIO.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- Header: fused with the hero at the top, floating pill once scrolled ---- */
+  var siteHeader = document.querySelector("header.site");
+  if(siteHeader){
+    var hdrTicking = false;
+    function updateHeader(){
+      hdrTicking = false;
+      siteHeader.classList.toggle("scrolled", window.scrollY > 8);
+    }
+    function onHeaderScroll(){
+      if(!hdrTicking){ hdrTicking = true; requestAnimationFrame(updateHeader); }
+    }
+    window.addEventListener("scroll", onHeaderScroll, {passive:true});
+    updateHeader();
   }
 
   /* ---- Hero: background stays pinned while the text/CTA fade out ---- */
